@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Azir Travels</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="navbar">
+    <nav class="container mx-auto flex justify-between items-center p-5">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">A</span>
+            <span>AZIR <small>TRAVELS</small></span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="index.html">Home</a>
+            <a href="services.html">Hajj & Umrah</a>
+            <a class="active" href="contact.html">Contact</a>
+            <a href="contact.html" class="nav-btn">Plan Your Journey ↗</a>
+        </div>
+
+    </nav>
+</header>
+
+<!-- HERO -->
+<section class="page-hero contact-hero">
+
+    <div class="container mx-auto px-6">
+
+        <p class="eyebrow">GET IN TOUCH</p>
+
+        <h1>
+            Let's Talk About
+            <br>
+            <em>Your Journey.</em>
+        </h1>
+
+        <p>We are here to help you plan your sacred journey.</p>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="section container mx-auto px-6">
+
+    <div class="grid lg:grid-cols-2 gap-14">
+
+        <!-- CONTACT DETAILS -->
+        <div>
+
+            <p class="eyebrow">CONTACT US</p>
+
+            <h2 class="section-title">
+                We'd Love To
+                <br>
+                Hear From You.
+            </h2>
+
+            <p class="description mt-5">
+                Have questions about our Hajj and Umrah packages?
+                Send us your enquiry. Our team will be happy to help.
+            </p>
+
+            <div class="contact-info">
+
+                <div>
+                    <span>✉</span>
+                    <div>
+                        <small>EMAIL ADDRESS</small>
+                        <p>info@azirtravels.com</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span>☎</span>
+                    <div>
+                        <small>PHONE NUMBER</small>
+                        <p>+92 300 1234567</p>
+                    </div>
+                </div>
+
+                <div>
+                    <span>⌖</span>
+                    <div>
+                        <small>OUR LOCATION</small>
+                        <p>Karachi, Pakistan</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="form-box">
+
+            <h2>Send An Enquiry</h2>
+
+            <p>Fill out the form below.</p>
+
+            <form id="contactForm">
+
+                <label>Full Name *</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label>Email Address *</label>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+92"
+                >
+
+                <label>Interested In *</label>
+
+                <select name="service" required>
+                    <option value="">Select Service</option>
+                    <option value="Umrah">Umrah</option>
+                    <option value="Hajj">Hajj</option>
+                </select>
+
+                <label>Your Message *</label>
+
+                <textarea
+                    name="message"
+                    rows="5"
+                    placeholder="Write your message..."
+                    required
+                ></textarea>
+
+                <button type="submit" class="primary-btn">
+                    Send Message →
+                </button>
+
+                <p id="formMessage" role="status"></p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container mx-auto px-6 text-center">
+
+        <h3>AZIR TRAVELS</h3>
+
+        <p>Your Journey Of Faith Begins Here.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="services.html">Hajj & Umrah</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <p class="copyright">
+            © <span class="year"></span> Azir Travels. All Rights Reserved.
+        </p>
+
+    </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
