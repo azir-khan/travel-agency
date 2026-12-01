@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signedIn(){ return request.auth != null; }
+  function isAdmin(){ return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+  match /admins/{uid} { allow read: if signedIn() && request.auth.uid == uid; allow write: if false; }
+  match /packages/{id} { allow read: if resource.data.active == true || isAdmin(); allow create,update,delete: if isAdmin(); }
+  match /settings/{id} { allow read: if id == 'public'; allow write: if isAdmin(); }
+  match /bookings/{id} {
+   allow create: if request.resource.data.keys().hasAll(['name','phone','type','travellers','status','createdAt']) && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100 && request.resource.data.phone is string && request.resource.data.phone.size() >= 7 && request.resource.data.phone.size() <= 30 && request.resource.data.type in ['Hajj','Umrah'] && request.resource.data.travellers is string && request.resource.data.status == 'new';
+   allow read,update,delete: if isAdmin();
+  }
+  match /enquiries/{id} {
+   allow create: if request.resource.data.keys().hasAll(['name','phone','message','status','createdAt']) && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 100 && request.resource.data.phone is string && request.resource.data.phone.size() >= 7 && request.resource.data.phone.size() <= 30 && request.resource.data.message is string && request.resource.data.message.size() >= 2 && request.resource.data.message.size() <= 1200 && request.resource.data.status == 'new';
+   allow read,update,delete: if isAdmin();
+  }
+ }
+}
